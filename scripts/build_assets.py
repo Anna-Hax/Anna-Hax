@@ -24,11 +24,12 @@ TERMINAL = [
     (32, 162, "out", "B.Tech student at IIT Roorkee"),
     (32, 188, "out", "Backend, AI agents and Web3"),
     (450, 82, "cmd", "ls building/"),
-    (450, 110, "out", "collab-org"),
-    (450, 162, "out", "Accountability and security for"),
-    (450, 188, "out", "AI agents in open source"),
+    (450, 110, "out", "collab-org   security for AI agents"),
+    (450, 150, "cmd", "cat say-hi.txt"),
+    (450, 178, "out", "Building something ambitious or"),
+    (450, 204, "out", "just odd? Write to me."),
 ]
-HEADER_HEIGHT = 200
+HEADER_HEIGHT = 212
 
 # The bottom of the terminal is cut into slices, because links inside an image
 # cannot be clicked on GitHub. Each slice gets its own link in README.md.
@@ -38,7 +39,14 @@ STRIP = [
     ("link-email", 129, 215, "email"),
     ("link-rest", 215, 860, ""),
 ]
-STRIP_HEIGHT = 40
+STRIP_HEIGHT = 46
+
+# (heading, lines)
+TOOLS = [
+    ("Languages", ["Python, Go, C++", "TypeScript, JavaScript", "Solidity, Cadence, Dart"]),
+    ("Frameworks", ["FastAPI, Django", "React, Node.js", "Flutter"]),
+    ("Everyday", ["Docker, Linux", "Git, Bash", "SQLite, Firebase"]),
+]
 
 # file name, title, year, two description lines, main language, dot colour
 CARDS = [
@@ -103,10 +111,25 @@ def strip(t, start, end, text):
         edge = f"M.5 0V{h - 6.5}A6 6 0 0 0 6.500 {h - .5}H{w}"
     elif end == 860:
         edge = f"M0 {h - .5}H{w - 6.5}A6 6 0 0 0 {w - .5} {h - 6.5}V0"
-    label = (f'<text x="{x}" y="14" fill="{t["text"]}" font-family="{MONO}" font-size="16" '
+    label = (f'<text x="{x}" y="18" fill="{t["text"]}" font-family="{MONO}" font-size="16" '
              f'text-decoration="underline">{escape(text)}</text>') if text else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
 <path d="{edge}" fill="none" stroke="{t["line"]}"/>{label}
+</svg>
+'''
+
+
+def tools(t):
+    label = escape(". ".join(f"{name}: {', '.join(lines)}" for name, lines in TOOLS))
+    columns = []
+    for i, (name, lines) in enumerate(TOOLS):
+        x = 32 + i * 278
+        columns.append(f'<text x="{x}" y="38" font-size="16" font-weight="600" fill="{t["text"]}">{escape(name)}</text>')
+        columns += [f'<text x="{x}" y="{66 + n * 22}" font-size="14" fill="{t["dim"]}">{escape(line)}</text>'
+                    for n, line in enumerate(lines)]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 132" width="860" height="132" role="img" aria-label="{label}" font-family="{SANS}">
+<rect x=".5" y=".5" width="859" height="131" rx="6" fill="none" stroke="{t["line"]}"/>
+{"".join(columns)}
 </svg>
 '''
 
@@ -126,8 +149,9 @@ def card(t, title, year, one, two, language, dot):
 OUT.mkdir(exist_ok=True)
 for theme, colours in THEMES.items():
     (OUT / f"header-{theme}.svg").write_text(header(colours), encoding="utf-8", newline="\n")
+    (OUT / f"tools-{theme}.svg").write_text(tools(colours), encoding="utf-8", newline="\n")
     for slug, start, end, text in STRIP:
         (OUT / f"{slug}-{theme}.svg").write_text(strip(colours, start, end, text), encoding="utf-8", newline="\n")
     for slug, *rest in CARDS:
         (OUT / f"{slug}-{theme}.svg").write_text(card(colours, *rest), encoding="utf-8", newline="\n")
-print(f"Wrote {2 + 2 * len(STRIP) + 2 * len(CARDS)} files to {OUT}")
+print(f"Wrote {4 + 2 * len(STRIP) + 2 * len(CARDS)} files to {OUT}")

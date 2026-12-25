@@ -1,5 +1,16 @@
 <div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="100%" align="top" alt="Dhruvi Purohit. B.Tech student at IIT Roorkee. Backend, AI agents and Web3."></picture><a href="https://linkedin.com/in/dhruvi-purohit-968774334/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-linkedin-dark.svg"><img src="./assets/link-linkedin-light.svg" width="15%" align="top" alt="LinkedIn"></picture></a><a href="mailto:dhruvi.purohit06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-email-dark.svg"><img src="./assets/link-email-light.svg" width="10%" align="top" alt="Email"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-rest-dark.svg"><img src="./assets/link-rest-light.svg" width="75%" align="top" alt=""></picture></div>
 
+## Tools
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg"><img src="./assets/tools-light.svg" width="100%" alt="Languages: Python, Go, C++, TypeScript, JavaScript, Solidity, Cadence, Dart. Frameworks: FastAPI, Django, React, Node.js, Flutter. Everyday: Docker, Linux, Git, Bash, SQLite, Firebase."></picture>
+
+## Activity
+
+<div align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Anna-Hax&amp;hide_border=true&amp;background=00000000&amp;ring=8d96a0&amp;fire=8d96a0&amp;currStreakLabel=e6edf3&amp;sideLabels=8d96a0&amp;dates=8d96a0&amp;currStreakNum=e6edf3&amp;sideNums=e6edf3&amp;stroke=30363d"><img src="https://streak-stats.demolab.com?user=Anna-Hax&amp;hide_border=true&amp;background=00000000&amp;ring=59636e&amp;fire=59636e&amp;currStreakLabel=1f2328&amp;sideLabels=59636e&amp;dates=59636e&amp;currStreakNum=1f2328&amp;sideNums=1f2328&amp;stroke=d1d9e0" alt="Contribution streak" height="165"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Anna-Hax&amp;layout=compact&amp;hide_border=true&amp;bg_color=00000000&amp;hide=html%2Ccss&amp;langs_count=6&amp;title_color=e6edf3&amp;text_color=8d96a0"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Anna-Hax&amp;layout=compact&amp;hide_border=true&amp;bg_color=00000000&amp;hide=html%2Ccss&amp;langs_count=6&amp;title_color=1f2328&amp;text_color=59636e" alt="Most used languages" height="165"></picture>
+</div>
+
 ## Projects
 
 <div>
@@ -11,21 +22,6 @@
   <a href="https://github.com/MdgSpace-Soc-D-2024/Examino"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/examino-dark.svg"><img src="./assets/examino-light.svg" width="415" alt="Examino"></picture></a>
 </div>
 
-## Tools I use
+## Commits
 
-<div align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cts%2Cjs%2Ccpp%2Csolidity%2Cdart%2Creact%2Cnodejs%2Cexpress%2Cfastapi%2Cdjango%2Cflutter%2Cmongodb%2Csqlite%2Cdocker%2Clinux%2Cgithubactions&amp;perline=9&amp;theme=dark"><img src="https://skillicons.dev/icons?i=py%2Cgo%2Cts%2Cjs%2Ccpp%2Csolidity%2Cdart%2Creact%2Cnodejs%2Cexpress%2Cfastapi%2Cdjango%2Cflutter%2Cmongodb%2Csqlite%2Cdocker%2Clinux%2Cgithubactions&amp;perline=9&amp;theme=light" alt="Python, Go, TypeScript, JavaScript, C++, Solidity, Dart, React, Node.js, Express, FastAPI, Django, Flutter, MongoDB, SQLite, Docker, Linux, GitHub Actions"></picture>
-</div>
-
-## Activity
-
-<div align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Anna-Hax&amp;hide_border=true&amp;background=00000000&amp;ring=5eead4&amp;fire=fbbf77&amp;currStreakLabel=5eead4&amp;sideLabels=93a3ba&amp;dates=93a3ba&amp;currStreakNum=e8eef7&amp;sideNums=e8eef7&amp;stroke=26344a"><img src="https://streak-stats.demolab.com?user=Anna-Hax&amp;hide_border=true&amp;background=00000000&amp;ring=0f766e&amp;fire=b45309&amp;currStreakLabel=0f766e&amp;sideLabels=52637a&amp;dates=52637a&amp;currStreakNum=132033&amp;sideNums=132033&amp;stroke=cfdae6" alt="Contribution streak" height="165"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Anna-Hax&amp;layout=compact&amp;hide_border=true&amp;bg_color=00000000&amp;hide=html%2Ccss&amp;langs_count=6&amp;title_color=5eead4&amp;text_color=93a3ba"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Anna-Hax&amp;layout=compact&amp;hide_border=true&amp;bg_color=00000000&amp;hide=html%2Ccss&amp;langs_count=6&amp;title_color=0f766e&amp;text_color=52637a" alt="Most used languages" height="165"></picture>
-
-  <a href="https://anna-hax.github.io/Anna-Hax/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-dark.svg"><img src="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-light.svg" width="846" alt="My commits falling and blasting apart. Click to blast them yourself."></picture></a>
-
-  <sub>Click the boxes to blast them yourself</sub>
-</div>
-
-I like working on agents, DeFi, games and infra. If you are building something ambitious or just odd, [write to me](mailto:dhruvi.purohit06@gmail.com).
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-dark.svg"><img src="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-light.svg" width="100%" alt="My commits from the last year falling and blasting apart"></picture>
