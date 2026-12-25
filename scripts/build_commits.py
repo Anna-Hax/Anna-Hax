@@ -16,7 +16,7 @@ COLOURS = {
     "light": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
 }
 STEP, SIZE, LEFT, TOP, WIDTH, HEIGHT = 15.6, 12, 11, 12, 846, 134
-LOOP = 16  # seconds
+LOOP = 9  # seconds
 WORDS = ["BUILD", "SHIP", "REPEAT"]
 WORD_STEP, WORD_SCALE = 23, 1.65  # boxes grow a little when they form letters
 # Percent of the loop where each word is held, then the calendar until the end.
@@ -71,7 +71,7 @@ def picture(days, colours):
     moving = []
     for i in range(count):
         x, y, level = boxes[i * len(boxes) // count]
-        style = [f"--d:{x / WIDTH * .7:.2f}s;--c:{colours[level]};--w:{colours[max(level, 2)]}"]
+        style = [f"--d:{x / WIDTH * .4:.2f}s;--c:{colours[level]};--w:{colours[max(level, 2)]}"]
         for n, word in enumerate(words):
             wx, wy = word[i * len(word) // count]
             style.append(f"--t{n}:translate({wx - x - SIZE / 2:.1f}px,{wy - y - SIZE / 2:.1f}px) scale({WORD_SCALE})")
