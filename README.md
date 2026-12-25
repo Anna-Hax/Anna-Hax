@@ -2,7 +2,7 @@
 
 ## Tools
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg"><img src="./assets/tools-light.svg" width="100%" alt="Languages: Python, Go, C++, TypeScript, JavaScript, Solidity, Cadence, Dart. Frameworks: FastAPI, Django, React, Node.js, Flutter. Everyday: Docker, Linux, Git, Bash, SQLite, Firebase."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools-dark.svg"><img src="./assets/tools-light.svg" width="100%" alt="Languages: Python, Go, C++, TypeScript, JavaScript, Solidity, Dart, Bash. Frameworks: React, Node.js, FastAPI, Django, Flutter. Everyday: Docker, Linux, Git, SQLite, Firebase."></picture>
 
 ## Activity
 
@@ -24,4 +24,4 @@
 
 ## Commits
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-dark.svg"><img src="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-light.svg" width="100%" alt="My commits from the last year falling and blasting apart"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-dark.svg"><img src="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-light.svg" width="100%" alt="My commits from the last year. The boxes move to spell build, ship, repeat."></picture>

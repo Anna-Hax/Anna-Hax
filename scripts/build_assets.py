@@ -3,10 +3,12 @@
 Edit the text below, then run: python scripts/build_assets.py
 Every image is written twice, once for dark mode and once for light mode.
 """
+import json
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
+ICONS = json.loads((Path(__file__).parent / "icons.json").read_text(encoding="utf-8"))  # from simple-icons, CC0
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SANS = "-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
 
@@ -41,11 +43,14 @@ STRIP = [
 ]
 STRIP_HEIGHT = 46
 
-# (heading, lines)
+# (heading, [(name, icon in icons.json)])
 TOOLS = [
-    ("Languages", ["Python, Go, C++", "TypeScript, JavaScript", "Solidity, Cadence, Dart"]),
-    ("Frameworks", ["FastAPI, Django", "React, Node.js", "Flutter"]),
-    ("Everyday", ["Docker, Linux", "Git, Bash", "SQLite, Firebase"]),
+    ("Languages", [("Python", "python"), ("Go", "go"), ("C++", "cplusplus"), ("Solidity", "solidity"),
+                   ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Dart", "dart"), ("Bash", "gnubash")]),
+    ("Frameworks", [("React", "react"), ("Node.js", "nodedotjs"), ("FastAPI", "fastapi"),
+                    ("Django", "django"), ("Flutter", "flutter")]),
+    ("Everyday", [("Docker", "docker"), ("Linux", "linux"), ("Git", "git"),
+                  ("SQLite", "sqlite"), ("Firebase", "firebase")]),
 ]
 
 # file name, title, year, two description lines, main language, dot colour
@@ -120,16 +125,19 @@ def strip(t, start, end, text):
 
 
 def tools(t):
-    label = escape(". ".join(f"{name}: {', '.join(lines)}" for name, lines in TOOLS))
-    columns = []
-    for i, (name, lines) in enumerate(TOOLS):
-        x = 32 + i * 278
-        columns.append(f'<text x="{x}" y="38" font-size="16" font-weight="600" fill="{t["text"]}">{escape(name)}</text>')
-        columns += [f'<text x="{x}" y="{66 + n * 22}" font-size="14" fill="{t["dim"]}">{escape(line)}</text>'
-                    for n, line in enumerate(lines)]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 132" width="860" height="132" role="img" aria-label="{label}" font-family="{SANS}">
-<rect x=".5" y=".5" width="859" height="131" rx="6" fill="none" stroke="{t["line"]}"/>
-{"".join(columns)}
+    label = escape(". ".join(f"{group}: {', '.join(name for name, _ in items)}" for group, items in TOOLS))
+    parts = []
+    for g, (group, items) in enumerate(TOOLS):
+        left = 32 + g * 278
+        parts.append(f'<text x="{left}" y="38" font-size="16" font-weight="600" fill="{t["text"]}">{escape(group)}</text>')
+        for i, (name, icon) in enumerate(items):
+            x, y = left + (i % 2) * 124, 60 + (i // 2) * 32
+            parts.append(f'<path transform="translate({x} {y}) scale(.834)" fill="{t["dim"]}" d="{ICONS[icon]}"/>'
+                         f'<text x="{x + 30}" y="{y + 15}" font-size="14" fill="{t["dim"]}">{escape(name)}</text>')
+    height = 60 + max((len(items) + 1) // 2 for _, items in TOOLS) * 32 + 10
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {height}" width="860" height="{height}" role="img" aria-label="{label}" font-family="{SANS}">
+<rect x=".5" y=".5" width="859" height="{height - 1}" rx="6" fill="none" stroke="{t["line"]}"/>
+{"".join(parts)}
 </svg>
 '''
 
