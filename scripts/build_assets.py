@@ -28,7 +28,17 @@ TERMINAL = [
     (450, 162, "out", "Accountability and security for"),
     (450, 188, "out", "AI agents in open source"),
 ]
-HEADER_HEIGHT = 216
+HEADER_HEIGHT = 200
+
+# The bottom of the terminal is cut into slices, because links inside an image
+# cannot be clicked on GitHub. Each slice gets its own link in README.md.
+# (file name, start x, end x, text)
+STRIP = [
+    ("link-linkedin", 0, 129, "linkedin"),
+    ("link-email", 129, 215, "email"),
+    ("link-rest", 215, 860, ""),
+]
+STRIP_HEIGHT = 40
 
 # file name, title, year, two description lines, main language, dot colour
 CARDS = [
@@ -76,10 +86,27 @@ def header(t):
 @keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
 @media (prefers-reduced-motion:reduce){{.type,.fade{{animation:none}}}}
 </style>
-<rect x=".5" y=".5" width="859" height="{height - 1}" rx="6" fill="none" stroke="{t["line"]}"/>
+<path d="M.5 {height}V6.500A6 6 0 0 1 6.500 .5H853.500A6 6 0 0 1 859.500 6.500V{height}" fill="none" stroke="{t["line"]}"/>
 <path d="M1 40H859" stroke="{t["line"]}"/>
 <g fill="none" stroke="{t["line"]}"><circle cx="24" cy="20" r="5"/><circle cx="42" cy="20" r="5"/><circle cx="60" cy="20" r="5"/></g>
 {"".join(rows)}
+</svg>
+'''
+
+
+def strip(t, start, end, text):
+    """One slice of the terminal's bottom edge, with an optional link label."""
+    h, w = STRIP_HEIGHT, end - start
+    x = 32 if start == 0 else 12
+    edge = f"M0 {h - .5}H{w}"
+    if start == 0:
+        edge = f"M.5 0V{h - 6.5}A6 6 0 0 0 6.500 {h - .5}H{w}"
+    elif end == 860:
+        edge = f"M0 {h - .5}H{w - 6.5}A6 6 0 0 0 {w - .5} {h - 6.5}V0"
+    label = (f'<text x="{x}" y="14" fill="{t["text"]}" font-family="{MONO}" font-size="16" '
+             f'text-decoration="underline">{escape(text)}</text>') if text else ""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+<path d="{edge}" fill="none" stroke="{t["line"]}"/>{label}
 </svg>
 '''
 
@@ -99,6 +126,8 @@ def card(t, title, year, one, two, language, dot):
 OUT.mkdir(exist_ok=True)
 for theme, colours in THEMES.items():
     (OUT / f"header-{theme}.svg").write_text(header(colours), encoding="utf-8", newline="\n")
+    for slug, start, end, text in STRIP:
+        (OUT / f"{slug}-{theme}.svg").write_text(strip(colours, start, end, text), encoding="utf-8", newline="\n")
     for slug, *rest in CARDS:
         (OUT / f"{slug}-{theme}.svg").write_text(card(colours, *rest), encoding="utf-8", newline="\n")
-print(f"Wrote {2 + 2 * len(CARDS)} files to {OUT}")
+print(f"Wrote {2 + 2 * len(STRIP) + 2 * len(CARDS)} files to {OUT}")

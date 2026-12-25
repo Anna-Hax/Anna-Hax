@@ -1,14 +1,4 @@
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="860" alt="Dhruvi Purohit. B.Tech student at IIT Roorkee. Backend, AI agents and Web3."></picture>
-
-[LinkedIn](https://linkedin.com/in/dhruvi-purohit-968774334/) · [Email](mailto:dhruvi.purohit06@gmail.com)
-
-</div>
-
-## Building now
-
-- **[CollabOrg](https://github.com/Anna-Hax/CollabOrg).** Coordination, accountability and security for AI agents that contribute to open source projects. Early stage.
+<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="100%" align="top" alt="Dhruvi Purohit. B.Tech student at IIT Roorkee. Backend, AI agents and Web3."></picture><a href="https://linkedin.com/in/dhruvi-purohit-968774334/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-linkedin-dark.svg"><img src="./assets/link-linkedin-light.svg" width="15%" align="top" alt="LinkedIn"></picture></a><a href="mailto:dhruvi.purohit06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-email-dark.svg"><img src="./assets/link-email-light.svg" width="10%" align="top" alt="Email"></picture></a><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-rest-dark.svg"><img src="./assets/link-rest-light.svg" width="75%" align="top" alt=""></picture></div>
 
 ## Projects
 
