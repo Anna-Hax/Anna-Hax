@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 136" width="415" height="136" role="img" aria-label="Chrono, 2025. A lending protocol where the loan length decides how much you can borrow. Cadence." font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="5.5" y="3.5" width="404" height="129" rx="6" fill="none" stroke="#d1d9e0"/>
+<text x="24" y="35" font-size="16" font-weight="600" fill="#1f2328">Chrono</text>
+<g font-size="14" fill="#59636e"><text x="24" y="61">A lending protocol where the loan length</text><text x="24" y="81">decides how much you can borrow.</text></g>
+<circle cx="29" cy="110" r="5" fill="#6f9c82"/>
+<g font-size="12" fill="#59636e"><text x="41" y="114">Cadence</text><text x="391" y="114" text-anchor="end">2025</text></g>
+</svg>

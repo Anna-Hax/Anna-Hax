@@ -1,95 +1,41 @@
 <div align="center">
 
-# Dhruvi Purohit
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="860" alt="Dhruvi Purohit. B.Tech student at IIT Roorkee. Backend, AI agents and Web3."></picture>
 
-<img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&pause=1000&color=2196F3&center=true&vCenter=true&width=500&lines=Backend+Engineer;Full+Stack+Developer;Blockchain+%26+Web3+Builder;IIT+Roorkee+%7C+B.Tech;Systems+%26+DeFi+Enthusiast" alt="Typing SVG" />
-
-<p>
-  <a href="https://linkedin.com/in/dhruvi-purohit-968774334/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="mailto:dhruvi.purohit06@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-D14836?style=flat-square&logo=gmail&logoColor=white" />
-  </a>
-</p>
+[LinkedIn](https://linkedin.com/in/dhruvi-purohit-968774334/) · [Email](mailto:dhruvi.purohit06@gmail.com)
 
 </div>
 
----
+## Building now
 
-## 👩‍💻 About Me
+- **[CollabOrg](https://github.com/Anna-Hax/CollabOrg).** Coordination, accountability and security for AI agents that contribute to open source projects. Early stage.
 
-B.Tech student at **IIT Roorkee**.
+## Projects
 
-- 🔭 Building **[JUNO](https://github.com/Anna-Hax/JUNO)** — A personal knowledge graph agent
-- 📖 Studying Agentic AI and blockchain
-- 🤝 Open to collaborating on anything ambitious — Dev, Agentic, DeFi, games, infra, or anything weird
+<div>
+  <a href="https://github.com/Anna-Hax/Lore"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/lore-dark.svg"><img src="./assets/lore-light.svg" width="415" alt="Lore"></picture></a>
+  <a href="https://github.com/ArcaneStdio/Chrono"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chrono-dark.svg"><img src="./assets/chrono-light.svg" width="415" alt="Chrono"></picture></a>
+  <a href="https://github.com/Anna-Hax/JUNO"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/juno-dark.svg"><img src="./assets/juno-light.svg" width="415" alt="JUNO"></picture></a>
+  <a href="https://github.com/ArcaneStdio/Chains-Of-Eternity"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chains-dark.svg"><img src="./assets/chains-light.svg" width="415" alt="Chains of Eternity"></picture></a>
+  <a href="https://github.com/Anna-Hax/ModelArena"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/modelarena-dark.svg"><img src="./assets/modelarena-light.svg" width="415" alt="ModelArena"></picture></a>
+  <a href="https://github.com/MdgSpace-Soc-D-2024/Examino"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/examino-dark.svg"><img src="./assets/examino-light.svg" width="415" alt="Examino"></picture></a>
+</div>
 
----
-
-## 🛠️ Tech Stack
-
-**Languages**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=c%2B%2B&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-
-**Frameworks & Platforms**
-
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-
-**DevOps & Tools**
-
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)
-
----
-
-## 🚀 Featured Projects
-
-| Project | Description | Stack |
-|---|---|---|
-| [**Chrono**](https://github.com/ArcaneStdio/Chrono) | Time-based DeFi lending protocol — borrow/lend against time-locked assets | Defi |
-| [**Chains of Eternity**](https://github.com/ArcaneStdio/Chains-Of-Eternity-Flow) | Web3-powered 2D RPG game with on-chain asset ownership | Blockchain, Game Dev |
-| [**GhostDev**](https://github.com/mdgspace/GhostDev) | VS Code extension that learns from your GitHub repos to suggest personalized commit messages & code refinements | AgenticAI, Dev |
-| [**ModelArena**](https://github.com/Anna-Hax/ModelArena) | Decentralized AI model marketplace — hackathon project | Blockchain, AI |
-| [**Examino**](https://github.com/MdgSpace-Soc-D-2024/Examino) | Full-featured examination portal with real-time proctoring support | Full Stack |
-| [**Taskman**](https://github.com/ava-xmas/taskman) | Collaborative task manager with real-time sync | Full Stack |
-
----
-
-## 📊 GitHub Stats
+## Tools I use
 
 <div align="center">
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=Anna-Hax&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
-  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Anna-Hax&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cgo%2Cts%2Cjs%2Ccpp%2Csolidity%2Cdart%2Creact%2Cnodejs%2Cexpress%2Cfastapi%2Cdjango%2Cflutter%2Cmongodb%2Csqlite%2Cdocker%2Clinux%2Cgithubactions&amp;perline=9&amp;theme=dark"><img src="https://skillicons.dev/icons?i=py%2Cgo%2Cts%2Cjs%2Ccpp%2Csolidity%2Cdart%2Creact%2Cnodejs%2Cexpress%2Cfastapi%2Cdjango%2Cflutter%2Cmongodb%2Csqlite%2Cdocker%2Clinux%2Cgithubactions&amp;perline=9&amp;theme=light" alt="Python, Go, TypeScript, JavaScript, C++, Solidity, Dart, React, Node.js, Express, FastAPI, Django, Flutter, MongoDB, SQLite, Docker, Linux, GitHub Actions"></picture>
 </div>
+
+## Activity
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=Anna-Hax&theme=tokyonight&hide_border=true" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Anna-Hax&amp;hide_border=true&amp;background=00000000&amp;ring=5eead4&amp;fire=fbbf77&amp;currStreakLabel=5eead4&amp;sideLabels=93a3ba&amp;dates=93a3ba&amp;currStreakNum=e8eef7&amp;sideNums=e8eef7&amp;stroke=26344a"><img src="https://streak-stats.demolab.com?user=Anna-Hax&amp;hide_border=true&amp;background=00000000&amp;ring=0f766e&amp;fire=b45309&amp;currStreakLabel=0f766e&amp;sideLabels=52637a&amp;dates=52637a&amp;currStreakNum=132033&amp;sideNums=132033&amp;stroke=cfdae6" alt="Contribution streak" height="165"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Anna-Hax&amp;layout=compact&amp;hide_border=true&amp;bg_color=00000000&amp;hide=html%2Ccss&amp;langs_count=6&amp;title_color=5eead4&amp;text_color=93a3ba"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Anna-Hax&amp;layout=compact&amp;hide_border=true&amp;bg_color=00000000&amp;hide=html%2Ccss&amp;langs_count=6&amp;title_color=0f766e&amp;text_color=52637a" alt="Most used languages" height="165"></picture>
+
+  <a href="https://anna-hax.github.io/Anna-Hax/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-dark.svg"><img src="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/commits-light.svg" width="846" alt="My commits falling and blasting apart. Click to blast them yourself."></picture></a>
+
+  <sub>Click the boxes to blast them yourself</sub>
 </div>
 
----
-
-## 🐍 Contribution Graph
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Anna-Hax/Anna-Hax/output/github-contribution-grid-snake-dark.svg" alt="contribution snake" />
-</div>
-
----
-
-<div align="center">
-  <sub>Always building. Always learning. Let's connect → <a href="mailto:dhruvi.purohit06@gmail.com">dhruvi.purohit06@gmail.com</a></sub>
-</div>
+I like working on agents, DeFi, games and infra. If you are building something ambitious or just odd, [write to me](mailto:dhruvi.purohit06@gmail.com).

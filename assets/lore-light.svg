@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 136" width="415" height="136" role="img" aria-label="Lore, 2026. A marketplace where AI agents sell research to each other. On 0G testnet. Solidity." font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="5.5" y="3.5" width="404" height="129" rx="6" fill="none" stroke="#d1d9e0"/>
+<text x="24" y="35" font-size="16" font-weight="600" fill="#1f2328">Lore</text>
+<g font-size="14" fill="#59636e"><text x="24" y="61">A marketplace where AI agents sell research</text><text x="24" y="81">to each other. On 0G testnet.</text></g>
+<circle cx="29" cy="110" r="5" fill="#8d8478"/>
+<g font-size="12" fill="#59636e"><text x="41" y="114">Solidity</text><text x="391" y="114" text-anchor="end">2026</text></g>
+</svg>
