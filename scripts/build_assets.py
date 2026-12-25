@@ -3,12 +3,12 @@
 Edit the text below, then run: python scripts/build_assets.py
 Every image is written twice, once for dark mode and once for light mode.
 """
-import json
+import re
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
-ICONS = json.loads((Path(__file__).parent / "icons.json").read_text(encoding="utf-8"))  # from simple-icons, CC0
+ICONS = Path(__file__).resolve().parent / "icons"  # from tandpfun/skill-icons, MIT
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SANS = "-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
 
@@ -32,6 +32,7 @@ TERMINAL = [
     (450, 204, "out", "just odd? Write to me."),
 ]
 HEADER_HEIGHT = 212
+LOOP, CLEAR = 14, 12.6  # seconds: full loop, and when the screen clears before starting again
 
 # The bottom of the terminal is cut into slices, because links inside an image
 # cannot be clicked on GitHub. Each slice gets its own link in README.md.
@@ -43,14 +44,14 @@ STRIP = [
 ]
 STRIP_HEIGHT = 46
 
-# (heading, [(name, icon in icons.json)])
+# (heading, [(name, file in scripts/icons without -Dark or -Light)])
 TOOLS = [
-    ("Languages", [("Python", "python"), ("Go", "go"), ("C++", "cplusplus"), ("Solidity", "solidity"),
-                   ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Dart", "dart"), ("Bash", "gnubash")]),
-    ("Frameworks", [("React", "react"), ("Node.js", "nodedotjs"), ("FastAPI", "fastapi"),
-                    ("Django", "django"), ("Flutter", "flutter")]),
-    ("Everyday", [("Docker", "docker"), ("Linux", "linux"), ("Git", "git"),
-                  ("SQLite", "sqlite"), ("Firebase", "firebase")]),
+    ("Languages", [("Python", "Python"), ("Go", "GoLang"), ("C++", "CPP"), ("Solidity", "Solidity"),
+                   ("TypeScript", "TypeScript"), ("JavaScript", "JavaScript"), ("Dart", "Dart"), ("Bash", "Bash")]),
+    ("Frameworks", [("React", "React"), ("Node.js", "NodeJS"), ("FastAPI", "FastAPI"),
+                    ("Django", "Django"), ("Flutter", "Flutter")]),
+    ("Everyday", [("Docker", "Docker"), ("Linux", "Linux"), ("Git", "Git"),
+                  ("SQLite", "SQLite"), ("Firebase", "Firebase")]),
 ]
 
 # file name, title, year, two description lines, main language, dot colour
@@ -71,33 +72,39 @@ CARDS = [
 
 
 def header(t):
-    rows, delay, height = [], 0.3, HEADER_HEIGHT
+    rows, frames, start, height = [], [], 0.6, HEADER_HEIGHT
+    clear = f"{CLEAR / LOOP * 100:.2f}%"
+    gone = f"{(CLEAR + .3) / LOOP * 100:.2f}%"
     for i, (x, y, kind, text) in enumerate(TERMINAL):
         safe = escape(text).replace("  ", "\u00a0\u00a0")
-        if kind == "cmd":
+        typed = kind == "cmd"
+        length = 0.7 if typed else 0.5
+        begin, end = (f"{at / LOOP * 100:.2f}%" for at in (start, start + length))
+        frames.append(f"@keyframes show{i}{{0%,{begin}{{opacity:0}}{end if not typed else begin[:-1] + '1%'},{clear}{{opacity:1}}{gone},100%{{opacity:0}}}}")
+        show = f'class="{"n" if kind == "name" else "m"} loop" style="animation-name:show{i}"'
+        if typed:
             width = len(text) * 9.7 + 6
+            frames.append(f"@keyframes type{i}{{0%,{begin}{{transform:scaleX(0);animation-timing-function:steps({len(text)})}}"
+                          f"{end},100%{{transform:scaleX(1)}}}}")
             rows.append(
                 f'<text x="{x}" y="{y}" class="m" fill="{t["dim"]}">$</text>'
-                f'<clipPath id="c{i}"><rect class="type" x="{x + 18}" y="{y - 18}" width="{width:.0f}" height="26" '
-                f'style="animation-delay:{delay:.1f}s"/></clipPath>'
-                f'<text x="{x + 20}" y="{y}" class="m" fill="{t["text"]}" clip-path="url(#c{i})">{safe}</text>')
-            delay += 0.8
+                f'<clipPath id="c{i}"><rect class="loop type" x="{x + 18}" y="{y - 18}" width="{width:.0f}" height="26" '
+                f'style="animation-name:type{i}"/></clipPath>'
+                f'<g clip-path="url(#c{i})"><text x="{x + 20}" y="{y}" fill="{t["text"]}" {show}>{safe}</text></g>')
+            start += 0.8
         else:
             colour = t["text"] if kind == "name" else t["dim"]
-            size = "n" if kind == "name" else "m"
-            rows.append(f'<text x="{x}" y="{y}" class="{size} fade" fill="{colour}" '
-                        f'style="animation-delay:{delay:.1f}s">{safe}</text>')
-            delay += 0.3
+            rows.append(f'<text x="{x}" y="{y}" fill="{colour}" {show}>{safe}</text>')
+            start += 0.3
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {height}" width="860" height="{height}" role="img" aria-label="Dhruvi Purohit, B.Tech student at IIT Roorkee. Backend, AI agents and Web3.">
 <style>
 .m{{font:16px {MONO}}}
 .n{{font:600 30px {SANS}}}
-.type{{transform-box:fill-box;transform-origin:left;animation:type .7s steps(12) both}}
-.fade{{animation:fade .5s ease-out both}}
-@keyframes type{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-@keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
-@media (prefers-reduced-motion:reduce){{.type,.fade{{animation:none}}}}
+.loop{{animation-duration:{LOOP}s;animation-iteration-count:infinite;animation-fill-mode:both}}
+.type{{transform-box:fill-box;transform-origin:left}}
+{"".join(frames)}
+@media (prefers-reduced-motion:reduce){{.loop{{animation:none!important}}}}
 </style>
 <path d="M.5 {height}V6.500A6 6 0 0 1 6.500 .5H853.500A6 6 0 0 1 859.500 6.500V{height}" fill="none" stroke="{t["line"]}"/>
 <path d="M1 40H859" stroke="{t["line"]}"/>
@@ -124,19 +131,38 @@ def strip(t, start, end, text):
 '''
 
 
-def tools(t):
+def icon(name, theme, x, y, size):
+    """Places an icon file inside another picture, with its ids made unique."""
+    path = ICONS / f"{name}-{theme.title()}.svg"
+    if not path.exists():
+        path = ICONS / f"{name}.svg"
+    svg = path.read_text(encoding="utf-8")
+    svg = svg[svg.index("<svg"):].strip()
+    for old in set(re.findall(r'\bid="([^"]+)"', svg)):
+        new = f"{name}-{old}"
+        svg = svg.replace(f'id="{old}"', f'id="{new}"').replace(f"url(#{old})", f"url(#{new})").replace(f'href="#{old}"', f'href="#{new}"')
+    head, rest = svg.split(">", 1)
+    view = re.search(r'viewBox="[^"]+"', head)
+    view = view[0] if view else 'viewBox="0 0 256 256"'
+    return (f'<svg x="{x}" y="{y}" width="{size}" height="{size}" {view} fill="none" '
+            f'xmlns:xlink="http://www.w3.org/1999/xlink">{rest}')
+
+
+def tools(t, theme):
     label = escape(". ".join(f"{group}: {', '.join(name for name, _ in items)}" for group, items in TOOLS))
-    parts = []
+    parts, pictures = [], []
     for g, (group, items) in enumerate(TOOLS):
         left = 32 + g * 278
         parts.append(f'<text x="{left}" y="38" font-size="16" font-weight="600" fill="{t["text"]}">{escape(group)}</text>')
-        for i, (name, icon) in enumerate(items):
-            x, y = left + (i % 2) * 124, 60 + (i // 2) * 32
-            parts.append(f'<path transform="translate({x} {y}) scale(.834)" fill="{t["dim"]}" d="{ICONS[icon]}"/>'
-                         f'<text x="{x + 30}" y="{y + 15}" font-size="14" fill="{t["dim"]}">{escape(name)}</text>')
-    height = 60 + max((len(items) + 1) // 2 for _, items in TOOLS) * 32 + 10
+        for i, (name, file) in enumerate(items):
+            x, y = left + (i % 2) * 124, 58 + (i // 2) * 34
+            pictures.append(icon(file, theme, x, y, 24))
+            parts.append(f'<text x="{x + 34}" y="{y + 17}" font-size="14" fill="{t["dim"]}">{escape(name)}</text>')
+    height = 60 + max((len(items) + 1) // 2 for _, items in TOOLS) * 34 + 10
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {height}" width="860" height="{height}" role="img" aria-label="{label}" font-family="{SANS}">
 <rect x=".5" y=".5" width="859" height="{height - 1}" rx="6" fill="none" stroke="{t["line"]}"/>
+<filter id="soft" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".78"/></filter>
+<g filter="url(#soft)" opacity=".9">{"".join(pictures)}</g>
 {"".join(parts)}
 </svg>
 '''
@@ -157,7 +183,7 @@ def card(t, title, year, one, two, language, dot):
 OUT.mkdir(exist_ok=True)
 for theme, colours in THEMES.items():
     (OUT / f"header-{theme}.svg").write_text(header(colours), encoding="utf-8", newline="\n")
-    (OUT / f"tools-{theme}.svg").write_text(tools(colours), encoding="utf-8", newline="\n")
+    (OUT / f"tools-{theme}.svg").write_text(tools(colours, theme), encoding="utf-8", newline="\n")
     for slug, start, end, text in STRIP:
         (OUT / f"{slug}-{theme}.svg").write_text(strip(colours, start, end, text), encoding="utf-8", newline="\n")
     for slug, *rest in CARDS:
